@@ -34,7 +34,7 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE }}
       - name: Login to Amazon ECR Public
         id: login-ecr-public
-        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783
+        uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47
         with:
           registry-type: public
       - name: Build and push
@@ -66,6 +66,6 @@ jobs:
           TRIVY_USERNAME: ${{ github.actor }}
           TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload Trivy scan results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
         with:
           sarif_file: "trivy-results.sarif"
